@@ -88,7 +88,7 @@ if st.button("แปลและเจาะลึกเนื้อเพลง
 
             try:
                 response = client.models.generate_content(
-                    model="gemini-2.5-flash",
+                    model="gemini-3.5-flash-lite",
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
@@ -96,10 +96,11 @@ if st.button("แปลและเจาะลึกเนื้อเพลง
                         temperature=0.4,
                     ),
                 )
-
+                
+                 
                 result = json.loads(response.text)
 
-                # แสดงผลสรุปอารมณ์เพลงและคำแปล
+        
                 st.subheader("🎧 เรื่องราวและอารมณ์ของเพลง")
                 st.info(result["song_mood_and_theme"])
 
@@ -119,7 +120,7 @@ if st.button("แปลและเจาะลึกเนื้อเพลง
 
                 st.dataframe(df, use_container_width=True, hide_index=True)
 
-                # ปุ่มดาวน์โหลดไฟล์ CSV
+        
                 csv_data = df.to_csv(index=False).encode("utf-8-sig")
                 st.download_button(
                     label="📥 ดาวน์โหลดตารางคำศัพท์จากเพลง (CSV)",
